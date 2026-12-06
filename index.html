@@ -277,6 +277,7 @@
         .foot p { font-size: 0.78rem; color: var(--mute); }
         .foot a { color: var(--dim); font-weight: 600; text-decoration: none; transition: color 0.15s ease; }
         .foot a:hover { color: var(--cyan); }
+        .foot .verified-badge { display: inline-block; width: 0.9em; height: 0.9em; margin-left: 3px; vertical-align: -0.12em; flex: 0 0 auto; }
         .hidden { display: none !important; }
         /* mobile */
         @media (max-width: 639px) {
@@ -297,7 +298,7 @@
         /* Centered compact Pro-style checked UID results popup */
         .uid-results-trigger { border: 0; background: transparent; padding: 0; font: inherit; cursor: pointer; }
         .uid-results-trigger:disabled { opacity: .45; cursor: not-allowed; }
-        .uid-results-trigger.checked { color: #ffc400; }
+        .uid-results-trigger.checked { color: #38BDF8; font-size: 0.9em; }
         .uid-checked-icon { display: none; width: 17px; height: 17px; margin-left: 6px; vertical-align: -4px; }
         .uid-results-trigger.checked .uid-checked-icon { display: inline-block; }
         /* UID results popup follows the app's active light/dark theme */
@@ -307,10 +308,27 @@
         .uid-modal-inner { width: min(92vw, 900px); max-width: 900px; max-height: 82vh; max-height: 82dvh; min-height: 0; margin: 0; padding: 0; overflow-y: auto; }
         .uid-modal-nav { position: relative; top: auto; z-index: 2; width: min(92vw, 900px); max-width: 900px; flex: 0 0 auto; margin: 0 0 10px; height: 58px; padding: 0 12px; border-radius: 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; background: var(--card); border: 1px solid var(--line); box-shadow: 0 8px 32px rgba(0,0,0,.16); backdrop-filter: blur(18px); }
         .uid-modal-title { color: var(--cyan); font-weight: 800; font-size: 14px; letter-spacing: .3px; }
+        .uid-modal-tools { display:flex; align-items:center; gap:8px; }
+        .uid-modal-copy-all,.uid-modal-close,.uid-row-copy {
+            border:1px solid var(--accent-border); border-radius:8px; padding:7px 11px;
+            background:var(--accent-soft); color:var(--live); font:600 12px var(--font); cursor:pointer;
+        }
+        .uid-modal-close { border-color:var(--line); background:transparent; color:var(--dim); }
+        .uid-row-copy { justify-self:end; min-width:58px; padding:6px 8px; }
+        .uid-row-copy.copied,.uid-modal-copy-all.copied { color:#fff; border-color:var(--line); background:transparent; }
+        .uid-modal-heading,.uid-modal-row { grid-template-columns:42px minmax(0,1fr) 76px 66px; }
+        @media(max-width:480px) {
+            .uid-modal-nav { padding:0 9px; }
+            .uid-modal-title { font-size:11px; }
+            .uid-modal-tools { gap:5px; }
+            .uid-modal-copy-all,.uid-modal-close { padding:6px 8px; font-size:11px; }
+            .uid-modal-heading,.uid-modal-row { grid-template-columns:30px minmax(0,1fr) 62px 54px; }
+            .uid-row-copy { min-width:48px; padding:5px 4px; font-size:10px; }
+        }
         .uid-modal-panel { background: var(--card); border: 1px solid var(--line); border-radius: 24px; padding: 18px 14px; box-shadow: 0 12px 36px rgba(0,0,0,.12); }
         .uid-modal-heading { display: grid; grid-template-columns: 50px minmax(0,1fr) 88px; gap: 0; padding: 14px 8px; margin-bottom: 10px; border-radius: 12px; border-bottom: 2px solid var(--cyan); background: var(--elev); color: var(--cyan); font-size: 11px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; }
         .uid-modal-list { display: flex; flex-direction: column; gap: 8px; max-height: min(55vh, 650px); overflow-y: auto; padding-right: 3px; scrollbar-width: thin; scrollbar-color: var(--cyan) transparent; }
-        .uid-modal-row { display: grid; width: 100%; box-sizing: border-box; grid-template-columns: 50px minmax(0,1fr) 88px; align-items: center; gap: 0; padding: 12px 8px; border-radius: 12px; background: var(--bg); border: 1px solid var(--line); }
+        .uid-modal-row { display: grid; width: 100%; box-sizing: border-box; grid-template-columns:42px minmax(0,1fr) 76px 66px; align-items: center; gap: 0; padding: 12px 8px; border-radius: 12px; background: var(--bg); border: 1px solid var(--line); }
         .uid-modal-no { text-align: center; color: var(--mute); font-size: 12px; }
         .uid-modal-link { min-width: 0; padding: 0 10px; font: 13px ui-monospace,Consolas,monospace; overflow-wrap: anywhere; text-decoration: none; }
         .uid-modal-link.live { color: var(--live); } .uid-modal-link.dead { color: var(--dead); } .uid-modal-link.duplicate { color: #d99b00; }
@@ -320,7 +338,7 @@
         .uid-modal-status.dead { color: var(--dead); background: var(--err-bg); } .uid-modal-status.duplicate { color: #b98200; background: rgba(255,193,7,.16); }
         .uid-modal-empty { padding: 36px 12px; text-align: center; color: var(--dim); font-size: 13px; }
         body.uid-modal-open { overflow: hidden; }
-        @media(max-width:480px) { .uid-modal { padding: 16px 10px; } .uid-modal-nav,.uid-modal-inner { width: 94vw; max-width: 94vw; } .uid-modal-inner { max-height: 84vh; max-height: 84dvh; } .uid-modal-panel { padding: 12px 9px; } .uid-modal-heading,.uid-modal-row { grid-template-columns: 38px minmax(0,1fr) 70px; } .uid-modal-status { min-width: 60px; padding: 5px 4px; } .uid-modal-link { padding: 0 7px; font-size: 12px; } }
+        @media(max-width:480px) { .uid-modal { padding: 16px 10px; } .uid-modal-nav,.uid-modal-inner { width: 94vw; max-width: 94vw; } .uid-modal-inner { max-height: 84vh; max-height: 84dvh; } .uid-modal-panel { padding: 12px 9px; } .uid-modal-heading { grid-template-columns: 30px minmax(0,1fr) 62px 54px; } .uid-modal-row { grid-template-columns: 30px minmax(0,1fr) 62px 54px; } .uid-modal-status { min-width: 48px; padding: 5px 3px; } .uid-modal-link { padding: 0 5px; font-size: 11px; } .uid-row-copy { min-width: 48px; padding: 5px 4px; font-size: 10px; } }
         @media (prefers-reduced-motion: reduce) { .uid-modal * { transition: none !important; animation: none !important; } }
 
     </style>
@@ -334,7 +352,7 @@
             <div class="hdr-brand">
                 <span class="hdr-logo">ROGxSMS</span>
                 <span class="hdr-sep">/</span>
-                <button type="button" class="hdr-app uid-results-trigger" id="uidResultsTrigger" aria-label="Open checked UID results">UID Checker<svg class="uid-checked-icon" viewBox="0 0 24 24" role="img" aria-label="Checked"><circle cx="12" cy="12" r="10" fill="#20ed20"/><path d="m7 12.2 3.2 3.1L17.5 8" fill="none" stroke="#111318" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                <button type="button" class="hdr-app uid-results-trigger" id="uidResultsTrigger" aria-label="Open checked UID results">UID Checker<svg class="uid-checked-icon" viewBox="0 0 24 24" role="img" aria-label="Checked"><circle cx="12" cy="12" r="10" fill="#2563EB"/><path d="m7 12.2 3.2 3.1L17.5 8" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
             </div>
             <button type="button" class="theme-btn" id="themeBtn" aria-label="Switch to light theme">
                 <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -431,6 +449,13 @@
 
         <section class="uid-modal" id="uidResultsModal" role="dialog" aria-modal="true" aria-label="UID check results">
             <div class="uid-modal-inner">
+                <div class="uid-modal-nav">
+                    <span class="uid-modal-title">CHECKED UID RESULTS</span>
+                    <div class="uid-modal-tools">
+                        <button type="button" class="uid-modal-copy-all" id="copyAllCheckedUids">Copy All</button>
+                        <button type="button" class="uid-modal-close" id="closeUidResults">Close</button>
+                    </div>
+                </div>
                 <div class="uid-modal-panel">
                     <div class="uid-modal-list" id="uidModalList"><div class="uid-modal-empty">Complete a UID check to view results.</div></div>
                 </div>
@@ -438,7 +463,7 @@
         </section>
 
         <footer class="foot">
-            <p>© Powered by <a href="https://t.me/ROGxSMSOfficial" target="_blank" rel="noopener noreferrer">@ROGxSMSOfficial</a>
+            <p>© Powered by <a href="https://t.me/ROGxSMSOfficial" target="_blank" rel="noopener noreferrer">@ROGxSMSOfficial</a><svg class="verified-badge" viewBox="0 0 24 24" role="img" aria-label="Verified" xmlns="http://www.w3.org/2000/svg"><path fill="#38BDF8" d="M12 1.6l2.35 1.55 2.8-.15 1.2 2.55 2.55 1.2-.15 2.8L22.3 12l-1.55 2.35.15 2.8-2.55 1.2-1.2 2.55-2.8-.15L12 22.3l-2.35-1.55-2.8.15-1.2-2.55-2.55-1.2.15-2.8L1.7 12l1.55-2.35-.15-2.8 2.55-1.2 1.2-2.55 2.8.15L12 1.6z"/><path fill="#fff" d="M10.25 15.9 6.8 12.45l1.35-1.35 2.1 2.1 5.6-5.6 1.35 1.35z"/></svg>
             </p>
         </footer>
     </div>
@@ -593,6 +618,9 @@
             function renderUidModal() {
                 if (!uidModalList) return;
                 const records = getCheckedRecords();
+                // A single checked UID does not need the Checked UID Results / Copy All banner.
+                const modalNav = uidResultsModal && uidResultsModal.querySelector(".uid-modal-nav");
+                if (modalNav) modalNav.classList.toggle("hidden", records.length <= 1);
                 uidModalList.replaceChildren();
                 if (!records.length) {
                     const empty = document.createElement("div");
@@ -615,7 +643,13 @@
                         const badge = document.createElement("span");
                         badge.className = "uid-modal-status " + item.status;
                         badge.textContent = item.status === "duplicate" ? "DUPLIKAT" : item.status.toUpperCase();
-                        row.append(no, link, badge);
+                        const copyBtn = document.createElement("button");
+                        copyBtn.type = "button";
+                        copyBtn.className = "uid-row-copy";
+                        copyBtn.textContent = "Copy";
+                        copyBtn.setAttribute("data-copy-uid", item.record.uid);
+                        copyBtn.setAttribute("aria-label", "Copy UID " + item.record.uid);
+                        row.append(no, link, badge, copyBtn);
                         uidModalList.appendChild(row);
                     });
                 }
@@ -642,6 +676,31 @@
                     const temp = document.createElement("textarea");
                     temp.value = value; document.body.appendChild(temp); temp.select();
                     document.execCommand("copy"); temp.remove();
+                }
+            }
+
+            async function copyUidValue(value, button) {
+                if (!value) return;
+                try {
+                    await navigator.clipboard.writeText(value);
+                } catch (e) {
+                    const temp = document.createElement("textarea");
+                    temp.value = value;
+                    temp.style.position = "fixed";
+                    temp.style.opacity = "0";
+                    document.body.appendChild(temp);
+                    temp.select();
+                    document.execCommand("copy");
+                    temp.remove();
+                }
+                if (button) {
+                    const old = button.textContent;
+                    button.classList.add("copied");
+                    button.textContent = "✓";
+                    setTimeout(function () {
+                        button.classList.remove("copied");
+                        button.textContent = old;
+                    }, 1300);
                 }
             }
 
@@ -723,22 +782,33 @@
             function formatNumber(n) { return Number(n || 0).toLocaleString(); }
             function sleep(ms) { return new Promise(function (resolve) { setTimeout(resolve, ms); }); }
             function extractUids(line) {
-                const text = String(line || "").trim();
-                if (!text) return [];
-                // UID must start the line, contain digits only, and have at least 8 digits.
-                const match = text.match(/^(\d{8,})(?=$|[\s|,;\t])/);
-                return match ? [match[1]] : [];
+                const text = String(line || "");
+                if (!text.trim()) return [];
+                const matches = Array.from(text.matchAll(/c_user\s*=\s*(\d{8,})/gi));
+                if (matches.length) return matches.map(function (m) { return m[1]; });
+                const plain = text.trim().match(/^(\d{8,})(?=$|[\s|,;\t])/);
+                return plain ? [plain[1]] : [];
+            }
+            // A UID-first row keeps its complete original text; cookie-only input shows only c_user.
+            function safeRecordDisplay(line, uid, startsWithUid) {
+                const value = String(line || '').trim();
+                return startsWithUid && value ? value : uid;
             }
             function countInputLines(text) {
-                const seen = {};
+                const seen = new Set();
                 let count = 0;
                 String(text || "").replace(/\r/g, "").split("\n").forEach(function (line) {
-                    extractUids(line).forEach(function (uid) { if (seen[uid]) return; seen[uid] = true; count += 1; });
+                    extractUids(line).forEach(function (uid) {
+                        if (seen.has(uid)) return;
+                        seen.add(uid);
+                        count += 1;
+                    });
                 });
                 return count;
             }
             function updateActionButtons() {
-                const hasInput = !!(uidInput.value.trim() || selectedFile);
+                // Any typed character (including spaces) should reveal Clear.
+                const hasInput = uidInput.value.length > 0 || !!selectedFile;
                 if (clearBtn) clearBtn.classList.toggle("hidden", !hasInput);
                 if (actionBar) actionBar.classList.toggle("single-action", !hasInput);
             }
@@ -818,6 +888,8 @@
                 if (downloadBtn) downloadBtn.classList.add("hidden");
                 if (uidResultsTrigger) { uidResultsTrigger.disabled = true; uidResultsTrigger.classList.remove("checked"); uidResultsTrigger.firstChild.textContent = "UID Checker"; uidResultsTrigger.title = "Run a UID check to view results"; uidResultsTrigger.setAttribute("aria-label", "Open checked UID results"); }
                 if (uidModalList) { uidModalList.innerHTML = '<div class="uid-modal-empty">Complete a UID check to view results.</div>'; }
+                const modalNav = uidResultsModal && uidResultsModal.querySelector(".uid-modal-nav");
+                if (modalNav) modalNav.classList.add("hidden");
                 displayChecked = 0; checkTotal = 0; liveCursor = 0; deadCursor = 0;
                 if (statRate) statRate.textContent = "-";
                 if (liveCountBadge) liveCountBadge.textContent = "0";
@@ -959,6 +1031,7 @@
             }
 
             function collectUniqueUids(text) {
+                const source = String(text || "").replace(/\r/g, "");
                 const seen = new Set();
                 const unique = [];
                 const records = Object.create(null);
@@ -967,37 +1040,70 @@
                 const duplicateRecords = [];
                 let inputOrder = 0;
                 let invalid = 0;
-                let current = null;
-                String(text || "").replace(/\r/g, "").split("\n").forEach(function (rawLine) {
+
+                source.split("\n").forEach(function (rawLine) {
                     const line = rawLine.trim();
                     if (!line) return;
-                    const match = line.match(/^(\d{8,})(?:\s*[|,;\t ]\s*(.*))?$/);
-                    if (match) {
-                        if (current) records[current.uid] = current;
-                        const uid = match[1];
+
+                    // UID-first export row: preserve the entire row exactly as pasted.
+                    const uidPrefix = line.match(/^(\d{8,})(?=$|[\s|,;\t])/);
+                    if (uidPrefix) {
+                        const uid = uidPrefix[1];
                         const thisOrder = inputOrder++;
                         if (seen.has(uid)) {
                             duplicates++;
                             duplicateUids.push(uid);
                             duplicateRecords.push({ uid: uid, order: thisOrder });
-                            current = null;
                             return;
                         }
                         seen.add(uid);
                         unique.push(uid);
-                        current = { uid: uid, fields: [], order: thisOrder, rawLines: [rawLine] };
-                        if (match[2]) current.fields = match[2].split(/[|,;\t]/).map(function (v) { return v.trim(); });
+                        records[uid] = {
+                            uid: uid,
+                            fields: [],
+                            order: thisOrder,
+                            rawLines: [line],
+                            display: safeRecordDisplay(line, uid, line.length > uid.length)
+                        };
                         return;
                     }
-                    if (current) {
-                        current.fields.push(rawLine.trim());
-                        current.rawLines.push(rawLine);
-                    } else {
-                        invalid++;
+
+                    // Cookie-only input: automatically extract c_user and display only the UID.
+                    const cookieMatches = Array.from(line.matchAll(/c_user\s*=\s*(\d{8,})/gi));
+                    if (cookieMatches.length) {
+                        cookieMatches.forEach(function (match) {
+                            const uid = match[1];
+                            const thisOrder = inputOrder++;
+                            if (seen.has(uid)) {
+                                duplicates++;
+                                duplicateUids.push(uid);
+                                duplicateRecords.push({ uid: uid, order: thisOrder });
+                                return;
+                            }
+                            seen.add(uid);
+                            unique.push(uid);
+                            records[uid] = {
+                                uid: uid,
+                                fields: [],
+                                order: thisOrder,
+                                rawLines: [line],
+                                display: safeRecordDisplay(line, uid, false)
+                            };
+                        });
+                        return;
                     }
+
+                    invalid++;
                 });
-                if (current) records[current.uid] = current;
-                return { unique: unique, records: records, duplicates: duplicates, duplicateUids: duplicateUids, duplicateRecords: duplicateRecords, invalid: invalid };
+
+                return {
+                    unique: unique,
+                    records: records,
+                    duplicates: duplicates,
+                    duplicateUids: duplicateUids,
+                    duplicateRecords: duplicateRecords,
+                    invalid: invalid
+                };
             }
 
             async function runCheck() {
@@ -1055,7 +1161,7 @@
                                 uid: uid,
                                 fields: parsedRecord.fields || [],
                                 order: parsedRecord.order,
-                                display: (parsedRecord.rawLines || [uid]).map(function (line) { return String(line).trim(); }).filter(Boolean).join("\n")
+                                display: parsedRecord.display || uid
                             };
                             if (isLive) appendBatch([record], []);
                             else appendBatch([], [record]);
@@ -1144,6 +1250,22 @@
                 uidResultsTrigger.addEventListener("click", openUidModal);
                 uidResultsTrigger.disabled = true;
                 uidResultsTrigger.title = "Run a UID check to view results";
+            }
+            const copyAllCheckedUids = document.getElementById("copyAllCheckedUids");
+            const closeUidResults = document.getElementById("closeUidResults");
+            if (copyAllCheckedUids) {
+                copyAllCheckedUids.addEventListener("click", async function () {
+                    const allUids = getCheckedRecords().map(function (item) { return item.record.uid; }).join("\n");
+                    await copyUidValue(allUids, copyAllCheckedUids);
+                    if (allUids) copyAllCheckedUids.textContent = "Copied ✓";
+                });
+            }
+            if (closeUidResults) closeUidResults.addEventListener("click", closeUidModal);
+            if (uidModalList) {
+                uidModalList.addEventListener("click", function (e) {
+                    const button = e.target.closest("[data-copy-uid]");
+                    if (button) copyUidValue(button.getAttribute("data-copy-uid"), button);
+                });
             }
             if (uidResultsModal) uidResultsModal.addEventListener("click", function (e) { if (e.target === uidResultsModal) closeUidModal(); });
             document.addEventListener("keydown", function (e) { if (e.key === "Escape" && uidResultsModal.classList.contains("open")) closeUidModal(); });
